@@ -56,7 +56,7 @@ def main():
         manifest = read_manifest(STAGE) if (d / "manifest.json").exists() else {}
     except SystemExit:
         manifest = {}
-    key = None if MOCK else need_env("GEMINI_API_KEY")[0]
+    key = None  # asked for only when a line is not cached, so a clean clone with committed outputs needs no key
     for s in only_shots(sb):
         text = s["narration"]["text"]
         model = "mock" if MOCK else os.environ.get("GEMINI_TTS_MODEL", voice["model"])
@@ -73,6 +73,8 @@ def main():
             log_call(STAGE, s["id"], "mock", "mock", params, "ok", output=out, input_hash=h)
             print(f"{s['id']}: mock tone")
         else:
+            key = key or need_env("GEMINI_API_KEY")[0]
+
             def attempt(n):
                 t0 = time.time()
                 pcm, rate, used = synth(text, voice, key)

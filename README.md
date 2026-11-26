@@ -10,17 +10,20 @@ regenerated.
 Requirements: Python 3.10+, FFmpeg 5+ (with libass), `make`.
 
 ```bash
-git clone <this repo> && cd heritage-short
-make setup
-cp .env.example .env        # add your Gemini and Cloudflare keys
-make film
+git clone https://github.com/yidnekachewkibru/heritage-short && cd heritage-short
+python -m pip install -r requirements.txt
+python pipeline/film.py
 ```
+
+`python pipeline/film.py` is the one command: it runs every stage in order on Windows, macOS or
+Linux (`make film` does the same where `make` is installed). The generated media is committed in
+`outputs/`, so from a clean clone every stage finds its inputs in the cache and **no API key is
+needed** to re-render the film. Keys (`cp .env.example .env`) are only needed when you change a
+prompt or a narration line.
 
 The film is written to `outputs/final/film_16x9.mp4` and `outputs/final/film_9x16.mp4`.
 
-The generated media is committed in `outputs/`, so from a clean clone `make film` finds every
-input in the cache, makes no paid or quota-limited calls, and re-renders the edit. To see the
-pipeline run with no keys and no committed media, use placeholders:
+To see the pipeline run end to end with placeholder media and no keys:
 
 ```bash
 make mock
@@ -39,6 +42,12 @@ make mock
 | `python pipeline/sb_set.py "shots.s03.keyframe.prompt=…"` | Change storyboard values from the command line; validated before saving |
 | `python pipeline/voice_test.py Algieba Charon` | Say one line with several voices for comparison |
 
+## Limits of this version
+
+- The score is a synthesised pad, not an ACE-Step composition (no time left for Kaggle).
+- The mother is not consistent across shots (FAILURES 11) and a short glitch remains at the end of
+  each narration line (FAILURES 9).
+
 ## Regenerate one shot
 
 Edit one `keyframe.prompt` or one `narration.text` in `storyboard.json`, then run `make film`.
@@ -50,8 +59,8 @@ Edit one `keyframe.prompt` or one `narration.text` in `storyboard.json`, then ru
 |---|---|---|---|
 | Narration | `pipeline/narration.py` | Gemini Flash TTS (Amharic) | Gemini API |
 | Keyframes | `pipeline/keyframes.py` | FLUX.1 schnell (FLUX.2 klein optional) | Cloudflare Workers AI |
-| Moving shots | `pipeline/shots.py` | Wan 2.2 TI2V-5B where a clip exists, else FFmpeg Ken Burns | Kaggle / local |
-| Music | `pipeline/music.py` | ACE-Step 1.5 | Kaggle |
+| Moving shots | `pipeline/shots.py` | FFmpeg Ken Burns moves for this version; Wan 2.2 TI2V-5B used when a clip is supplied | Local / Kaggle |
+| Music | `pipeline/music.py` | Synthesised A-minor pad in FFmpeg for this version; ACE-Step 1.5 hand-off ready (`kaggle/README.md`) | Local / Kaggle |
 | Assembly | `pipeline/assemble.py` | FFmpeg: ducking, subtitles, loudness, end card, 16:9 and 9:16 | Local |
 
 The two Kaggle stages cannot be called from a laptop. `kaggle/README.md` explains the hand-off.

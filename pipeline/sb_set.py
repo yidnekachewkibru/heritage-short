@@ -16,6 +16,8 @@ from common import STORYBOARD, StoryboardError, load_storyboard
 def convert(key, raw):
     if key == "characters":
         return [c.strip() for c in raw.split(",") if c.strip()]
+    if key == "lines":
+        return [c.strip() for c in raw.split("|") if c.strip()]
     if raw in ("true", "false"):
         return raw == "true"
     try:

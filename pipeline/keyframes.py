@@ -12,6 +12,7 @@ from common import (MOCK, OUT, PRICES, ROOT, RetryableError, http_post, load_sto
 
 STAGE = "keyframes"
 SEED_OK = {}  # model -> whether the provider accepts a seed (learned on first call)
+CREDS = None
 
 
 def cf_image(model, prompt, seed, cfg, account, token, ref=None):
@@ -48,6 +49,7 @@ def cf_image(model, prompt, seed, cfg, account, token, ref=None):
 
 
 def make(kind, name, prompt, seed, cfg, model, creds, out_dir, ref=None):
+    global CREDS
     h = sha(kind, model, prompt, seed, cfg.get("steps"), cfg["width"], cfg["height"], bool(ref))
     out = out_dir / f"{name}_{h}.jpg"
     params = {"prompt": prompt, "steps": cfg.get("steps"), "w": cfg["width"], "h": cfg["height"],
@@ -64,9 +66,11 @@ def make(kind, name, prompt, seed, cfg, model, creds, out_dir, ref=None):
         log_call(STAGE, name, "mock", "mock", params, "ok", output=out, input_hash=h, seed=seed)
         print(f"{name}: mock image")
     else:
+        CREDS = CREDS or tuple(need_env("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"))
+
         def attempt(n):
             t0 = time.time()
-            out.write_bytes(cf_image(model, prompt, seed, cfg, *creds, ref=ref))
+            out.write_bytes(cf_image(model, prompt, seed, cfg, *CREDS, ref=ref))
             log_call(STAGE, name, "cloudflare", model, params, "ok", latency_s=time.time() - t0, output=out,
                      input_hash=h, seed=seed, attempt=n, cost_usd=PRICES["cloudflare_image_per_image"],
                      extra={"seed_honoured": SEED_OK.get(model, True)})
@@ -81,7 +85,7 @@ def main():
     sb = load_storyboard()
     cfg = sb["image"]
     model = "mock" if MOCK else os.environ.get("CF_IMAGE_MODEL", cfg["model"])
-    creds = (None, None) if MOCK else need_env("CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")
+    creds = None  # asked for only when an image is not cached
     refs_dir, kf_dir = OUT / "refs", OUT / STAGE
     refs_dir.mkdir(parents=True, exist_ok=True)
     kf_dir.mkdir(parents=True, exist_ok=True)

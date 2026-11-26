@@ -32,17 +32,17 @@ The reason for every shot is stored in `storyboard.json` (`shots[].reason`) and 
 
 | # | What they said | Who | What I think caused it | What I changed |
 |---|---|---|---|---|
-| 1 | "The voice changes a little on each shot, from s01 to the end" | Tsion / Endeshaw / Tagele (TODO: who) | Each line is a separate TTS call, and the lines came back at different loudness | Every line is now measured and levelled to -16 LUFS before mixing (EXPERIMENTS 3) |
-| 2 | "There is a glitch when the next voice comes, like a radio signal cutting out during the news" | Tsion / Endeshaw / Tagele (TODO: who) | Lines started and stopped abruptly (clicks), and the music was ducked hard (ratio 6) the moment each line began | 30 ms fade in/out on each line; music bed lowered to -26 LUFS; ducking ratio 6 → 3, attack 400 ms (EXPERIMENTS 4). **The glitch remained.** A voice-only version still had it, so the music was not the cause (EXPERIMENTS 4b). Next I filled the dead silence between lines with quiet room tone and 150 ms fade-outs: dead-silence gaps 10 → 0, but the glitch is **still audible and unresolved** (EXPERIMENTS 4c–4d, FAILURES 9) |
-| 3 | "The voice sounds like a girl" | Tsion / Endeshaw / Tagele (TODO: who) | Voice "Sulafat" sounds young for an adult remembering | Compared adult voices on s01 (EXPERIMENTS 2). Switching is blocked tonight by the TTS daily quota (FAILURES 8); kept Sulafat and will switch after the quota resets |
-| 4 | "The speed of the reading doesn't match the loudness" | Tsion / Endeshaw / Tagele (TODO: who) | Lines differ in both level and pace | Levelling fixes the level (lines ranged -17.8 to -14.5 LUFS before). Pace varies 1.72–2.47 words/s; left as is for now (EXPERIMENTS 5) |
+| 1 | "The voice changes a little on each shot, from s01 to the end" | Tsion, Endeshaw, Tagele (group feedback) | Each line is a separate TTS call, and the lines came back at different loudness | Every line is now measured and levelled to -16 LUFS before mixing (EXPERIMENTS 3) |
+| 2 | "There is a glitch when the next voice comes, like a radio signal cutting out during the news" | Tsion, Endeshaw, Tagele (group feedback) | Lines started and stopped abruptly (clicks), and the music was ducked hard (ratio 6) the moment each line began | 30 ms fade in/out on each line; music bed lowered to -26 LUFS; ducking ratio 6 → 3, attack 400 ms (EXPERIMENTS 4). **The glitch remained.** A voice-only version still had it, so the music was not the cause (EXPERIMENTS 4b). Next I filled the dead silence between lines with quiet room tone and 150 ms fade-outs: dead-silence gaps 10 → 0, but the glitch is **still audible and unresolved** (EXPERIMENTS 4c–4d, FAILURES 9) |
+| 3 | "The voice sounds like a girl" | Tsion, Endeshaw, Tagele (group feedback) | Voice "Sulafat" sounds young for an adult remembering | Compared adult voices on s01 (EXPERIMENTS 2). Switching is blocked tonight by the TTS daily quota (FAILURES 8); kept Sulafat and will switch after the quota resets |
+| 4 | "The speed of the reading doesn't match the loudness" | Tsion, Endeshaw, Tagele (group feedback) | Lines differ in both level and pace | Levelling fixes the level (lines ranged -17.8 to -14.5 LUFS before). Pace varies 1.72–2.47 words/s; left as is for now (EXPERIMENTS 5) |
 
 **What I learned:** listeners described pipeline problems (levels, hard joins, ducking) as problems
 with the voice. The level problem was fixed in the mix without a single new TTS call; the glitch
 needed a second, more careful test because my first explanation (clicks at the edges) was wrong.
 
 **What changed in the pipeline and storyboard:** per-line levelling, fades and gentler ducking in
-`pipeline/assemble.py`; the `voice.style_instruction` is empty (EXPERIMENTS 1). Commit: **TODO** (hash).
+`pipeline/assemble.py`; the `voice.style_instruction` is empty (EXPERIMENTS 1). See the commit history (`git log`).
 
 ## User test 2: near-final cut
 
@@ -74,4 +74,4 @@ needed a second, more careful test because my first explanation (clicks at the e
 **What I changed because of it:** the mother is now drawn from the side or from behind with the white
 netela over her hair in every shot, so the netela, not her face, identifies her (EXPERIMENTS 11).
 Changed `characters.mother`, `shots.s02.keyframe.prompt` and `shots.s07.keyframe.prompt`.
-Commit: **TODO** (hash).
+See the commit history (`git log`).
