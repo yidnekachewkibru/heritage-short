@@ -86,7 +86,7 @@
       ],
       "min_duration_s": 6.0,
       "keyframe": {
-        "prompt": "In a sunlit yard on a woven mat, {mother} pounds roasted coffee in a tall wooden mortar with a pestle, while {child} sits beside her holding the edge of her white netela",
+        "prompt": "On a woven mat in a sunlit yard, {child} sits beside a tall wooden coffee mortar and a clay jebena coffee pot, holding the edge of a white netela shawl with a thin green woven border worn by {mother} standing beside the mat",
         "seed": 1002
       },
       "motion": {

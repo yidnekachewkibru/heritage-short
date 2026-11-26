@@ -1,0 +1,56 @@
+{
+  "s01": {
+    "file": "outputs\\shots\\s01_3d1fb78f5cb5.mp4",
+    "hash": "3d1fb78f5cb5",
+    "duration_s": 8.167,
+    "source": "kenburns"
+  },
+  "s02": {
+    "file": "outputs\\shots\\s02_d2f0ca6468f1.mp4",
+    "hash": "d2f0ca6468f1",
+    "duration_s": 9.583,
+    "source": "kenburns"
+  },
+  "s03": {
+    "file": "outputs\\shots\\s03_90e2f905b662.mp4",
+    "hash": "90e2f905b662",
+    "duration_s": 8.083,
+    "source": "kenburns"
+  },
+  "s04": {
+    "file": "outputs\\shots\\s04_3c7122036f53.mp4",
+    "hash": "3c7122036f53",
+    "duration_s": 8.875,
+    "source": "kenburns"
+  },
+  "s05": {
+    "file": "outputs\\shots\\s05_8135ac2e08cf.mp4",
+    "hash": "8135ac2e08cf",
+    "duration_s": 10.292,
+    "source": "kenburns"
+  },
+  "s06": {
+    "file": "outputs\\shots\\s06_95c4bc6d206b.mp4",
+    "hash": "95c4bc6d206b",
+    "duration_s": 9.375,
+    "source": "kenburns"
+  },
+  "s07": {
+    "file": "outputs\\shots\\s07_234e8b68bcea.mp4",
+    "hash": "234e8b68bcea",
+    "duration_s": 9.083,
+    "source": "kenburns"
+  },
+  "s08": {
+    "file": "outputs\\shots\\s08_1a14aaf4de6a.mp4",
+    "hash": "1a14aaf4de6a",
+    "duration_s": 10.792,
+    "source": "kenburns"
+  },
+  "s09": {
+    "file": "outputs\\shots\\s09_30fd4f9f28db.mp4",
+    "hash": "30fd4f9f28db",
+    "duration_s": 10.667,
+    "source": "kenburns"
+  }
+}

@@ -36,6 +36,8 @@ make mock
 | `make narration` / `keyframes` / `shots` / `music` | Run one stage |
 | `make narration SHOT=s03` | Run a stage for one shot |
 | `make costs` | Table of calls, latency and list-price cost from `runs.jsonl` |
+| `python pipeline/sb_set.py "shots.s03.keyframe.prompt=…"` | Change storyboard values from the command line; validated before saving |
+| `python pipeline/voice_test.py Algieba Charon` | Say one line with several voices for comparison |
 
 ## Regenerate one shot
 
