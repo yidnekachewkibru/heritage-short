@@ -335,6 +335,12 @@
         },
         "steady_music_lufs": {
           "type": "number"
+        },
+        "voice_fade_out_ms": {
+          "type": "number"
+        },
+        "room_tone_lufs": {
+          "type": "number"
         }
       },
       "additionalProperties": false

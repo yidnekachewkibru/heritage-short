@@ -30,7 +30,7 @@ TODO
 
 | Stage | Measurement |
 |---|---|
-| Narration (Gemini TTS) | s01: 7 s of audio per call; 9 lines ≈ **TODO** s total |
+| Narration (Gemini TTS) | 9 lines = **76.9 s** of audio (7.2–9.9 s per line); radio cut 88.0 s with gaps and end card |
 | Voice test | Algieba 8.3 s, Charon 9.2 s for the same 18-word line |
 | Assembly (FFmpeg, local) | about 1–2 minutes for both aspect ratios |
 

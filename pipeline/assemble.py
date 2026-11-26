@@ -64,8 +64,9 @@ Format: Layer, Start, End, Style, Text
     path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-MIX_DEFAULTS = {"voice_lufs": -16, "music_lufs": -26, "voice_fade_ms": 30, "duck": True, "duck_threshold": 0.03,
-                "duck_ratio": 3, "duck_attack_ms": 400, "duck_release_ms": 1200, "steady_music_lufs": -30}
+MIX_DEFAULTS = {"voice_lufs": -16, "music_lufs": -22, "voice_fade_ms": 30, "voice_fade_out_ms": 150,
+                "room_tone_lufs": -45, "duck": True, "duck_threshold": 0.03, "duck_ratio": 3,
+                "duck_attack_ms": 400, "duck_release_ms": 1200, "steady_music_lufs": -25}
 
 # Mix variants, used to find the cause of an audio problem (EXPERIMENTS.md):
 #   normal     music ducked under the voice (or steady if storyboard mix.duck is false)
@@ -80,12 +81,13 @@ def mix_audio(sb, rows, total, music_file, out, variant="normal"):
     mx = {**MIX_DEFAULTS, **sb.get("mix", {})}
     end = total + sb["end_card"]["duration_s"]
     fade = mx["voice_fade_ms"] / 1000
+    fade_out = mx["voice_fade_out_ms"] / 1000
     cmd, parts = ["ffmpeg", "-y"], []
     for i, r in enumerate(rows):
         cmd += ["-i", ROOT / r["wav"]]
         gain = max(-20.0, min(20.0, mx["voice_lufs"] - r["lufs"])) if r.get("lufs") is not None else 0.0
         parts.append(f"[{i}:a]aresample=48000,volume={gain:.2f}dB,afade=t=in:d={fade},"
-                     f"afade=t=out:st={max(r['narr'] - fade, 0):.3f}:d={fade},"
+                     f"afade=t=out:st={max(r['narr'] - fade_out, 0):.3f}:d={fade_out},"
                      f"adelay={int((r['start'] + LEAD) * 1000)}:all=1[v{i}]")
     m = len(rows)
     voices = "".join(f"[v{i}]" for i in range(m))
@@ -104,7 +106,12 @@ def mix_audio(sb, rows, total, music_file, out, variant="normal"):
                          f"attack={mx['duck_attack_ms']}:release={mx['duck_release_ms']}[bed]")
         else:
             parts.append("[mu]anull[bed]")
-        parts.append("[vo][bed]amix=inputs=2:normalize=0:duration=first[mix]")
+        # Room tone fills the gaps between lines so the track never drops to digital silence,
+        # which testers heard as "a radio signal cutting out" (EXPERIMENTS 4c).
+        parts.append(f"anoisesrc=d={end}:c=brown:r=48000:a=0.1,highpass=f=60,lowpass=f=900,"
+                     f"loudnorm=I={mx['room_tone_lufs']}:TP=-9:LRA=5,aresample=48000,"
+                     f"afade=t=in:d=1,afade=t=out:st={end - 2}:d=2[rt]")
+        parts.append("[vo][bed][rt]amix=inputs=3:normalize=0:duration=first[mix]")
     pre = BUILD / "mix_pre.wav"
     run(cmd + ["-filter_complex", ";".join(parts), "-map", "[mix]", "-t", end, "-ar", "48000", "-ac", "2", pre])
     target, tp = sb["export"]["loudness_lufs"], sb["export"]["true_peak_db"]
