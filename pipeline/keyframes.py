@@ -11,6 +11,7 @@ from common import (MOCK, OUT, PRICES, ROOT, RetryableError, http_post, load_sto
                     only_shots, run, sha, with_retry, write_manifest, read_manifest)
 
 STAGE = "keyframes"
+SEED_OK = {}  # model -> whether the provider accepts a seed (learned on first call)
 
 
 def cf_image(model, prompt, seed, cfg, account, token, ref=None):
@@ -24,7 +25,20 @@ def cf_image(model, prompt, seed, cfg, account, token, ref=None):
             files["input_image_0"] = ("ref.jpg", open(ref, "rb"), "image/jpeg")
         r = http_post(url, headers, files=files)
     else:
-        r = http_post(url, headers, json_body={"prompt": prompt, "seed": seed, "steps": cfg.get("steps", 4)})
+        body = {"prompt": prompt, "steps": cfg.get("steps", 4)}
+        if SEED_OK.get(model, True):
+            body["seed"] = seed
+        try:
+            r = http_post(url, headers, json_body=body)
+        except RuntimeError as e:
+            # Some Workers AI models (e.g. FLUX.1 schnell) reject a seed. Resend without it and
+            # remember, so the log says the seed was not honoured for this model.
+            if "seed" in body and "/seed" in str(e):
+                SEED_OK[model] = False
+                body.pop("seed")
+                r = http_post(url, headers, json_body=body)
+            else:
+                raise
     if r.headers.get("content-type", "").startswith("image/"):
         return r.content
     try:
@@ -54,7 +68,8 @@ def make(kind, name, prompt, seed, cfg, model, creds, out_dir, ref=None):
             t0 = time.time()
             out.write_bytes(cf_image(model, prompt, seed, cfg, *creds, ref=ref))
             log_call(STAGE, name, "cloudflare", model, params, "ok", latency_s=time.time() - t0, output=out,
-                     input_hash=h, seed=seed, attempt=n, cost_usd=PRICES["cloudflare_image_per_image"])
+                     input_hash=h, seed=seed, attempt=n, cost_usd=PRICES["cloudflare_image_per_image"],
+                     extra={"seed_honoured": SEED_OK.get(model, True)})
 
         with_retry(attempt, lambda n, e: log_call(STAGE, name, "cloudflare", model, params, "error",
                                                   input_hash=h, seed=seed, attempt=n, error=e))
