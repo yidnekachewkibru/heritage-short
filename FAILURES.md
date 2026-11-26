@@ -14,6 +14,8 @@ What broke, what I tried, what fixed it. Evidence is in `runs.jsonl` (lines with
 | 7 | s01 narration was **22.6 s** for an 18-word line; then **15 s** | Listened: the English style instruction was spoken aloud before the Amharic, in both formats | Send the Amharic text only. s01 is now **7 s** | EXPERIMENTS 1; commit "Narration: allow an empty style instruction…" |
 | 8 | Voice test: Gemini TTS **HTTP 429** "You exceeded your current quota" | Retries did not help. ai.dev/rate-limit showed Gemini 3.8 Flash TTS at **13/10 requests per day** and **8/3 per minute** | Daily quota exhausted until midnight Pacific (after the deadline). Added 21 s pacing between TTS calls (`pace("tts", 21)`). **Kept the existing Sulafat narration**: thanks to the cache, the radio cut was rebuilt with levelling and fades with **zero** new TTS calls | `runs.jsonl` experiment lines with `status: error`; COSTS.md limits |
 
+| 9 | Testers heard a glitch "like a radio signal cutting out" each time a new line starts. **Unresolved** | (a) 30 ms fades on every line: still there. (b) Voice-only, ducked and steady-music mixes: glitch in all three, so not the music. (c) Room tone under the film + 150 ms fade-outs: dead-silence gaps 10 → 0 (`silencedetect`), music audible, glitch still there | Not fixed. Accepted for this version to finish the film on time. Next test prepared: trim the first 150 ms of each TTS file (EXPERIMENTS 4d) | EXPERIMENTS 4–4d; commits "Glitch remains…", "Fix radio-cut glitch: room tone…" |
+
 ## Lessons
 
 - The binding constraint was not GPU time but the TTS free tier: 10 calls a day. The cache turned a

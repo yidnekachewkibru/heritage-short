@@ -2,5 +2,37 @@
   "s01": {
     "file": "outputs\\keyframes\\s01_892229f461fe.jpg",
     "hash": "892229f461fe"
+  },
+  "s02": {
+    "file": "outputs\\keyframes\\s02_b42e2e9e2778.jpg",
+    "hash": "b42e2e9e2778"
+  },
+  "s03": {
+    "file": "outputs\\keyframes\\s03_4a985d15da4e.jpg",
+    "hash": "4a985d15da4e"
+  },
+  "s04": {
+    "file": "outputs\\keyframes\\s04_4c23158246cc.jpg",
+    "hash": "4c23158246cc"
+  },
+  "s05": {
+    "file": "outputs\\keyframes\\s05_31f24fa0e0b5.jpg",
+    "hash": "31f24fa0e0b5"
+  },
+  "s06": {
+    "file": "outputs\\keyframes\\s06_923039e9628e.jpg",
+    "hash": "923039e9628e"
+  },
+  "s07": {
+    "file": "outputs\\keyframes\\s07_1f315f59c385.jpg",
+    "hash": "1f315f59c385"
+  },
+  "s08": {
+    "file": "outputs\\keyframes\\s08_b323381757cb.jpg",
+    "hash": "b323381757cb"
+  },
+  "s09": {
+    "file": "outputs\\keyframes\\s09_ad2572beb5a3.jpg",
+    "hash": "ad2572beb5a3"
   }
 }
