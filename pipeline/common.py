@@ -36,6 +36,14 @@ def load_env():
 load_env()
 MOCK = os.environ.get("HERITAGE_MOCK") == "1"
 
+try:
+    # Trust the operating system's certificate store (needed behind company HTTPS inspection).
+    import truststore
+
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
 
 class StoryboardError(Exception):
     pass

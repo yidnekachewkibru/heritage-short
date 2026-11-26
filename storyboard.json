@@ -15,7 +15,7 @@
     "provider": "gemini",
     "model": "gemini-3.8-flash-tts",
     "voice_name": "Sulafat",
-    "style_instruction": "Read in Amharic as a warm, calm, unhurried adult remembering childhood. Gentle, intimate, slightly slow.",
+    "style_instruction": "Say in Amharic, in a warm, calm, gentle voice, like an adult remembering childhood",
     "pause_after_s": 0.6
   },
   "image": {

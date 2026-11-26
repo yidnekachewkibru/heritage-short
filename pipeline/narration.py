@@ -14,7 +14,7 @@ def synth(text, voice, key):
     model = os.environ.get("GEMINI_TTS_MODEL", voice["model"])
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
-        "contents": [{"parts": [{"text": f"{voice['style_instruction']}\n\n{text}"}]}],
+        "contents": [{"parts": [{"text": f"{voice['style_instruction'].rstrip(' .:')}: {text}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice["voice_name"]}}},

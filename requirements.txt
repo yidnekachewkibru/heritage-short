@@ -1,2 +1,3 @@
 requests>=2.31
 jsonschema>=4.20
+truststore>=0.9
