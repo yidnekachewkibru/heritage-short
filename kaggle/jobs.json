@@ -1,0 +1,32 @@
+[
+  {
+    "shot_id": "s01",
+    "keyframe": "outputs\\keyframes\\s01_00549906c677.jpg",
+    "prompt": "pale smoke rises slowly from the roof, mist drifts, camera static",
+    "output": "s01_289db1bb7580.mp4",
+    "model": "Wan2.2-TI2V-5B",
+    "resolution": "480p",
+    "seconds": 5,
+    "fps": 24
+  },
+  {
+    "shot_id": "s03",
+    "keyframe": "outputs\\keyframes\\s03_f6ab3d86dd4e.jpg",
+    "prompt": "she lowers the pestle gently, the child looks up at her, camera pushes in slowly",
+    "output": "s03_c2b4cd151e97.mp4",
+    "model": "Wan2.2-TI2V-5B",
+    "resolution": "480p",
+    "seconds": 5,
+    "fps": 24
+  },
+  {
+    "shot_id": "s08",
+    "keyframe": "outputs\\keyframes\\s08_bd805e19e2e8.jpg",
+    "prompt": "the hands fold the cloth slowly, camera pushes in very gently",
+    "output": "s08_bbcdeb1a886b.mp4",
+    "model": "Wan2.2-TI2V-5B",
+    "resolution": "480p",
+    "seconds": 5,
+    "fps": 24
+  }
+]

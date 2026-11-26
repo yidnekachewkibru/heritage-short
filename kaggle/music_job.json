@@ -1,0 +1,12 @@
+{
+  "id": "c1",
+  "from_shot": "s01",
+  "to_shot": "s09",
+  "caption": "gentle instrumental underscore, solo krar-like plucked lyre and soft washint-like wooden flute, warm, nostalgic, tender, sparse, slow, no drums, no vocals, intimate room sound",
+  "bpm": 66,
+  "key": "A minor",
+  "duration_s": 90,
+  "instrumental": true,
+  "seed": 7,
+  "chosen_file": ""
+}
