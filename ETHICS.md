@@ -4,13 +4,15 @@
 
 | Person | How they appear | Consent |
 |---|---|---|
-| My mother | As a stylised, hand-painted illustration from a text description. No photograph of her was used. Her proverb is quoted. | **Yes**, given verbally on 26 Nov 2026 on a WhatsApp video call placed through my younger sister's phone (my parents do not use WhatsApp themselves). She was shown the film and told it will be posted publicly with an AI label. My sister was present. |
-| My father | As a stylised illustration from a text description. No photograph used. He is the intended audience. | **Yes**, given verbally on the same video call, after watching the film. |
+| My mother | As a stylised, hand-painted illustration from a text description. No photograph of her was used. Her proverb is quoted. | **Yes**, given verbally on 26 Nov 2026 on a WhatsApp video call placed through my younger sister's phone (my parents do not use WhatsApp themselves). She was shown the film and told it will be posted publicly with an AI label. My sister was present and **confirmed it in a text message** the same day. |
+| My father | As a stylised illustration from a text description. No photograph used. He is the intended audience. | **Yes**, given verbally on the same video call, after watching the film; **confirmed in my sister's text message** the same day. |
 | Me (narrator) | My words, read by a stock Gemini TTS voice. My face and my own voice do not appear. | I consent. |
 
-Consent was verbal, not written, because my parents do not use messaging apps. To make it
-reviewable I will ask my sister to send me a short message confirming what was shown and agreed,
-and keep it with this record.
+Consent was given verbally, because my parents do not use messaging apps. To make it reviewable,
+my sister, who placed the call and was present, sent me a **text message on 26 Nov 2026 confirming
+that both parents watched the film and agreed to it being posted publicly with an AI label**. I keep
+that message privately (it contains personal phone details, so it is not committed here) and can
+show it on request.
 
 What each person was told: this is a short AI-illustrated film of our family story; the pictures
 are generated illustrations, not photos; it will be posted publicly with an AI label; these are the
