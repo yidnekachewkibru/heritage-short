@@ -1,0 +1,268 @@
+{
+  "title": "What Held the House",
+  "title_local": "ቤታችንን ያቆመው",
+  "language": "am",
+  "logline": "A grown child shows a travelling father the quiet mornings in Mihur Gedam, where a mother's daily work held their home together, and thanks them both.",
+  "audience": "My father, a trader who lived in the city and visited us; watching on his phone.",
+  "intent": "He should feel missed, not blamed; see that my mother's daily work held the family together; and feel thanked.",
+  "style_block": "Warm hand-painted gouache illustration, soft visible brushstrokes, muted earth palette of ochre, terracotta, olive green and cream, gentle golden light, rural Ethiopian highland village, subject centred in frame, no text, no letters, no watermark",
+  "characters": {
+    "mother": "an Ethiopian woman in her early thirties, slender, calm face, hair in fine braids tied back, wearing a long cream cotton dress and a white netela shawl with a thin green woven border",
+    "child": "an Ethiopian child about seven years old, short hair, wearing a simple faded blue shirt and shorts, barefoot",
+    "father": "an Ethiopian man in his late thirties, short hair, neat moustache, wearing a grey jacket over a white shirt and dark trousers"
+  },
+  "voice": {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice_name": "Sulafat",
+    "style_instruction": "Read in Amharic as a warm, calm, unhurried adult remembering childhood. Gentle, intimate, slightly slow.",
+    "pause_after_s": 0.6
+  },
+  "image": {
+    "provider": "cloudflare",
+    "model": "@cf/black-forest-labs/flux-1-schnell",
+    "steps": 4,
+    "width": 1024,
+    "height": 1024
+  },
+  "video": {
+    "model": "Wan2.2-TI2V-5B",
+    "resolution": "480p",
+    "seconds": 5,
+    "fps": 24
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "reason": "Establishes the village, the quiet morning tone and the woodsmoke memory.",
+      "shot_size": "extreme_wide",
+      "characters": [],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "A small round thatched-roof house on a green hillside at dawn, pale woodsmoke curling up from the roof, enset plants and eucalyptus trees around it, misty hills behind",
+        "seed": 1000
+      },
+      "motion": {
+        "prompt": "pale smoke rises slowly from the roof, mist drifts, camera static",
+        "fallback": "zoom_in",
+        "use_video_model": true
+      },
+      "narration": {
+        "text": "በምሁር ገዳም ውስጥ ጠዋት በዝምታ ይጀምራል። ከትንሹ ቤታችን ጣሪያ ላይ የእንጨት ጭስ ቀስ ብሎ ወደ ላይ ይወጣ ነበር።",
+        "subtitle_en": "In Mihur Gedam, dawn starts quietly. Woodsmoke rose from our small roof."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s02",
+      "reason": "Shows the mother's unseen early-morning labour that started every day.",
+      "shot_size": "medium",
+      "characters": [
+        "mother"
+      ],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "Inside a dim village kitchen before sunrise, lit by firelight, {mother} lifts a round injera from a clay mitad griddle with a woven straw mat",
+        "seed": 1001
+      },
+      "motion": {
+        "prompt": "she lifts the injera slowly, firelight flickers, a little steam rises, camera static",
+        "fallback": "pan_right",
+        "use_video_model": false
+      },
+      "narration": {
+        "text": "እናቴ ፀሐይ ገና ሳትወጣ ከእንቅልፏ ተነስታ እንጀራ ትጋግር ነበር። ከዚያም ውኃ ልትቀዳ ወደ ምንጭ ትወርድ ነበር።",
+        "subtitle_en": "Mother woke before sunrise to bake injera. Then she went to fetch water."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s03",
+      "reason": "Grounds the narrator's closeness to her: the netela, the coffee, the pestle sound.",
+      "shot_size": "medium",
+      "characters": [
+        "mother",
+        "child"
+      ],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "In a sunlit yard on a woven mat, {mother} pounds roasted coffee in a tall wooden mortar with a pestle, while {child} sits beside her holding the edge of her white netela",
+        "seed": 1002
+      },
+      "motion": {
+        "prompt": "she lowers the pestle gently, the child looks up at her, camera pushes in slowly",
+        "fallback": "zoom_in",
+        "use_video_model": true
+      },
+      "narration": {
+        "text": "እኔ ከነጭ ነጠላዋ ጫፍ አጠገብ ቁጭ እል ነበር። ቡና ቆልታ ስትወቅጥ የቡና ሙቀጫው ድምፅ ቤቱን ይሞላው ነበር።",
+        "subtitle_en": "I sat by her white netela. She roasted coffee; the pestle filled the room."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s04",
+      "reason": "Shows how much the father was missed, with tenderness rather than blame.",
+      "shot_size": "wide",
+      "characters": [
+        "child"
+      ],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "Seen from behind, {child} stands at the edge of a long red dirt road in afternoon light, one hand shading the eyes, looking toward a tiny distant figure on the road, green hills on both sides",
+        "seed": 1003
+      },
+      "motion": {
+        "prompt": "the child leans forward slightly, grass moves in the wind, camera static",
+        "fallback": "zoom_in",
+        "use_video_model": false
+      },
+      "narration": {
+        "text": "ብዙ ቀን ከሰዓት በኋላ በዋናው መንገድ ዳር ቆሜ አባቴን እጠብቅ ነበር። ከሩቅ ሰው ሲመጣ ሳይ እሱ ይመስለኝ ነበር።",
+        "subtitle_en": "Many afternoons, I stood by the main road, hoping each figure was Father."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s05",
+      "reason": "Honours the father's visits, his generosity and the short joy he brought.",
+      "shot_size": "medium",
+      "characters": [
+        "father"
+      ],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "On a village path in warm afternoon light, {father} walks toward the viewer smiling, carrying a cloth-wrapped parcel on his shoulder, the thatched house behind him",
+        "seed": 1004
+      },
+      "motion": {
+        "prompt": "he walks forward slowly and smiles, camera static",
+        "fallback": "pan_left",
+        "use_video_model": false
+      },
+      "narration": {
+        "text": "ከከተማ ሲመጣ ስኳር እና አዲስ ልብስ ይዞልን ወደ ቤት ይገባ ነበር። ለሁለት ቀን ብቻ ሲቆይ ቤታችን በሳቅ ይሞላ ነበር።",
+        "subtitle_en": "From the city, he brought sugar and clothes. For two days, our home laughed."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s06",
+      "reason": "Captures the quiet ache of his departures without blaming him.",
+      "shot_size": "wide",
+      "characters": [
+        "father"
+      ],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "Seen from behind, {father} walks away down a quiet red dirt road in soft morning light, a travel bag in his hand, small in the frame, hills ahead",
+        "seed": 1005
+      },
+      "motion": {
+        "prompt": "he walks away slowly, light mist drifts, camera static",
+        "fallback": "zoom_out",
+        "use_video_model": false
+      },
+      "narration": {
+        "text": "ከዚያ ብዙም ሳይቆይ ቦርሳውን ይዞ ወደ ከተማ ሥራው ተመልሶ ይሄድ ነበር። እሱ ሲሄድ ግቢያችን እንደገና ጸጥ ይል ነበር።",
+        "subtitle_en": "Soon he took his bag back to city work. When he left, our yard grew quiet."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s07",
+      "reason": "Carries her proverb and her patient, uncomplaining strength.",
+      "shot_size": "medium",
+      "characters": [
+        "mother"
+      ],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "In the sunlit doorway of the thatched house, {mother} sweeps the threshold with a short grass broom, calm and focused, warm light on her face",
+        "seed": 1006
+      },
+      "motion": {
+        "prompt": "she sweeps with slow steady strokes, dust glows in the light, camera static",
+        "fallback": "pan_right",
+        "use_video_model": false
+      },
+      "narration": {
+        "text": "እናቴ ግን በየቀኑ ሳትሰለች ቤታችንን በትዕግሥት አጽንታ ያዘች። ሁልጊዜም «ቀስ በቀስ እንቁላል በእግሩ ይሄዳል» ትለኝ ነበር።",
+        "subtitle_en": "Mother held us steady. \"Slowly, an egg walks on its feet,\" she told me."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s08",
+      "reason": "States the core lesson through her hands; a close-up for feeling.",
+      "shot_size": "close_up",
+      "characters": [],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "Close-up of an Ethiopian woman's weathered hands folding a white netela shawl with a thin green woven border, soft late-afternoon light, dark warm background",
+        "seed": 1007
+      },
+      "motion": {
+        "prompt": "the hands fold the cloth slowly, camera pushes in very gently",
+        "fallback": "zoom_in",
+        "use_video_model": true
+      },
+      "narration": {
+        "text": "እናቴ በዝምታ ሥራዋ ፍቅር በየቀኑ የሚሠራ ነገር መሆኑን በደንብ አስተማረችኝ። የእጇ ድካም ቤታችንን ሁልጊዜ አንድ አድርጎ አቆመው።",
+        "subtitle_en": "She taught me love is daily work. Her tired hands kept our home together."
+      },
+      "music_cue": "c1"
+    },
+    {
+      "id": "s09",
+      "reason": "Returns to the opening image (the motif) while the narrator thanks the father directly; avoids showing the narrator's real face.",
+      "shot_size": "wide",
+      "characters": [],
+      "min_duration_s": 6.0,
+      "keyframe": {
+        "prompt": "The same small thatched-roof house on the green hillside at golden sunset, woodsmoke rising from the roof, a folded white netela resting on a wooden stool by the open door, warm light",
+        "seed": 1008
+      },
+      "motion": {
+        "prompt": "smoke rises slowly, light warms, camera pulls back gently",
+        "fallback": "zoom_out",
+        "use_video_model": false
+      },
+      "narration": {
+        "text": "ዛሬ ትልቅ ሰው ሆኜ ያን የየቀኑን ሕይወት ላሳይህ ፈለግሁ። አባዬ፣ ስለ አንተ ድካም እና ስለ እናቴ ፍቅር ሁለታችሁንም አመሰግናለሁ።",
+        "subtitle_en": "Now grown, I show you that life. Father, thank you for your work and her love."
+      },
+      "music_cue": "c1"
+    }
+  ],
+  "music_cues": [
+    {
+      "id": "c1",
+      "from_shot": "s01",
+      "to_shot": "s09",
+      "caption": "gentle instrumental underscore, solo krar-like plucked lyre and soft washint-like wooden flute, warm, nostalgic, tender, sparse, slow, no drums, no vocals, intimate room sound",
+      "bpm": 66,
+      "key": "A minor",
+      "duration_s": 90,
+      "instrumental": true,
+      "seed": 7,
+      "chosen_file": ""
+    }
+  ],
+  "end_card": {
+    "lines": [
+      "Made with AI",
+      "Images: FLUX on Cloudflare Workers AI",
+      "Voice: Gemini TTS",
+      "Music: ACE-Step 1.5",
+      "Edit: FFmpeg",
+      "A true family story, illustrated."
+    ],
+    "duration_s": 3.0
+  },
+  "export": {
+    "fps": 24,
+    "loudness_lufs": -14,
+    "true_peak_db": -1.0
+  }
+}
