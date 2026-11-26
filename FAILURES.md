@@ -1,15 +1,23 @@
 # Failures
 
-What broke, what I tried, what fixed it. Add an entry the moment something breaks; link the
-`runs.jsonl` line (`status: error` or `fallback`).
+What broke, what I tried, what fixed it. Evidence is in `runs.jsonl` (lines with `status: error` or
+`fallback`) and in the commit history (each fix is one commit).
 
-| # | When | What broke | What I tried | What fixed it / workaround | Evidence |
-|---|---|---|---|---|---|
-| 1 | | TODO (e.g. a model ID in the brief no longer existed) | | | |
+| # | What broke | What I tried | What fixed it / workaround | Evidence |
+|---|---|---|---|---|
+| 1 | `FileNotFoundError: [WinError 2]` on the first mock run (Windows) | Read the traceback: Python could not start `ffmpeg` | FFmpeg was not installed. `winget install Gyan.FFmpeg`, then a **new** terminal so PATH updates | — |
+| 2 | Mock keyframes failed: `Fontconfig error: Cannot load default config file` | The Windows FFmpeg build has no font configuration, so `drawtext` (and later subtitles, end card) could not find any font | Bundled DejaVu Sans in `assets/fonts/` and passed it explicitly (`drawtext fontfile=`, `ass … fontsdir=`). Tested on Linux with fontconfig disabled | commit "Fix: bundle DejaVu Sans…" |
+| 3 | Smoke test: Gemini text returned **HTTP 503** "model is currently experiencing high demand" | Checked the status code: 503 is a server overload, not a key problem | Transient. The pipeline retries 429/5xx three times with 2 s / 8 s / 30 s backoff | `runs.jsonl` smoke lines |
+| 4 | Cloudflare calls failed: `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` | Printed the full error; the company network inspects HTTPS and Python does not trust the company certificate that Windows trusts | `truststore` makes Python use the Windows certificate store (verification stays on) | commit "Fix: trust the OS certificate store…" |
+| 5 | Cloudflare token check returned **401 "Invalid API Token"** | The token starts with `cfat_` (an **account** token); I had checked it against the **user**-token endpoint | Verified at `/accounts/{account_id}/tokens/verify`: 200 active. The token was briefly pasted into a chat while debugging, so it was rolled: **TODO confirm** | — |
+| 6 | Keyframes: **HTTP 400** "Additional or unevaluated properties '/seed' at '/' not allowed" | FLUX.1 schnell on Workers AI accepts only `prompt` and `steps` | Resend without the seed and log `seed_honoured: false`. Consequence: keyframes are not exactly reproducible; the cached file keeps an approved image, and changing a shot's seed forces a new random image for that shot only | `runs.jsonl` keyframes lines; commit "Fix: resend image request without seed…" |
+| 7 | s01 narration was **22.6 s** for an 18-word line; then **15 s** | Listened: the English style instruction was spoken aloud before the Amharic, in both formats | Send the Amharic text only. s01 is now **7 s** | EXPERIMENTS 1; commit "Narration: allow an empty style instruction…" |
+| 8 | Voice test: Gemini TTS **HTTP 429** "You exceeded your current quota" | Retries did not help. ai.dev/rate-limit showed Gemini 3.8 Flash TTS at **13/10 requests per day** and **8/3 per minute** | Daily quota exhausted until midnight Pacific (after the deadline). Added 21 s pacing between TTS calls (`pace("tts", 21)`). **Kept the existing Sulafat narration**: thanks to the cache, the radio cut was rebuilt with levelling and fades with **zero** new TTS calls | `runs.jsonl` experiment lines with `status: error`; COSTS.md limits |
 
-## Known risks going in
+## Lessons
 
-- Model IDs change. `GEMINI_TTS_MODEL` and `CF_IMAGE_MODEL` in `.env` override the storyboard.
-- Wan 2.2 on a T4 is slow and may run out of memory; Ken Burns is the fallback for every shot.
-- Amharic TTS may mispronounce names (ምሁር ገዳም) and the proverb; a native speaker checks every line.
-- The narration is 158 Amharic words; if the film runs over 90 s, lines must be shortened.
+- The binding constraint was not GPU time but the TTS free tier: 10 calls a day. The cache turned a
+  blocking quota error into a non-event for everything already generated.
+- Every external dependency failed once on a company Windows laptop (PATH, fonts, certificates,
+  token type, model parameters). A placeholder mode (`HERITAGE_MOCK=1`) let me separate "my machine"
+  problems from "provider" problems.

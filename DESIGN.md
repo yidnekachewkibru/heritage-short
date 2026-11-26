@@ -24,22 +24,23 @@ The reason for every shot is stored in `storyboard.json` (`shots[].reason`) and 
 
 ## User test 1: radio cut
 
-**TODO: fill in with real responses. Do not invent them.**
+- **Date and how it was shared:** 26 Nov 2026, `outputs/final/radio_cut.mp4` (Amharic narration over a
+  placeholder pad, English subtitles, black screen) sent on WhatsApp.
+- **Who:** **TODO** (first name or relation only; at least three people from the audience).
 
-- Date and how it was shared:
-- Who (3+ people from the audience, first name or relation only):
+| # | What they said | Who | What I think caused it | What I changed |
+|---|---|---|---|---|
+| 1 | "The voice changes a little on each shot, from s01 to the end" | **TODO** | Each line is a separate TTS call, and the lines came back at different loudness | Every line is now measured and levelled to -16 LUFS before mixing (EXPERIMENTS 3) |
+| 2 | "There is a glitch when the next voice comes, like a radio signal cutting out during the news" | **TODO** | Lines started and stopped abruptly (clicks), and the music was ducked hard (ratio 6) the moment each line began | 30 ms fade in/out on each line; music bed lowered to -26 LUFS; ducking ratio 6 → 3, attack 400 ms (EXPERIMENTS 4). **The glitch remained**, so I made voice-only and no-ducking versions to isolate the cause (EXPERIMENTS 4b) |
+| 3 | "The voice sounds like a girl" | **TODO** | Voice "Sulafat" sounds young for an adult remembering | Compared adult voices on s01 (EXPERIMENTS 2). Switching is blocked tonight by the TTS daily quota (FAILURES 8); kept Sulafat and will switch after the quota resets |
+| 4 | "The speed of the reading doesn't match the loudness" | **TODO** | Lines differ in both level and pace | Levelling fixes the level; words per second is now logged per line (EXPERIMENTS 5) |
 
-| Question | Person 1 | Person 2 | Person 3 |
-|---|---|---|---|
-| What was it about, in one sentence? | | | |
-| Which line stayed with you? | | | |
-| Where did you lose attention? | | | |
-| What did you feel at the end? | | | |
-| Anything mispronounced or unnatural in the Amharic? | | | |
+**What I learned:** listeners described pipeline problems (levels, hard joins, ducking) as problems
+with the voice. The level problem was fixed in the mix without a single new TTS call; the glitch
+needed a second, more careful test because my first explanation (clicks at the edges) was wrong.
 
-**What I learned:**
-
-**What I changed in storyboard.json because of it** (commit hash):
+**What changed in the pipeline and storyboard:** per-line levelling, fades and gentler ducking in
+`pipeline/assemble.py`; the `voice.style_instruction` is empty (EXPERIMENTS 1). Commit: **TODO** (hash).
 
 ## User test 2: near-final cut
 

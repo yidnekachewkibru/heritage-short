@@ -5,9 +5,16 @@ import time
 import wave
 
 from common import (MOCK, OUT, PRICES, RetryableError, duration, http_post, load_storyboard, log_call,
-                    need_env, only_shots, read_manifest, run, sha, with_retry, write_manifest)
+                    need_env, only_shots, pace, read_manifest, run, sha, with_retry, write_manifest)
 
 STAGE = "narration"
+
+
+def loudness(path):
+    """Integrated loudness (LUFS) of one file, used to level every line to the same loudness."""
+    import json as _json
+    p = run(["ffmpeg", "-hide_banner", "-i", path, "-af", "loudnorm=print_format=json", "-f", "null", "-"])
+    return float(_json.loads(p.stderr[p.stderr.rindex("{"):p.stderr.rindex("}") + 1])["input_i"])
 
 
 def prompt_text(voice, text):
@@ -27,6 +34,7 @@ def synth(text, voice, key):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice["voice_name"]}}},
         },
     }
+    pace("tts", 21)  # Gemini TTS free tier: 3 requests per minute, 10 per day
     r = http_post(url, {"x-goog-api-key": key}, json_body=body)
     try:
         part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -79,10 +87,14 @@ def main():
             with_retry(attempt, lambda n, e: log_call(STAGE, s["id"], "gemini", model, params, "error",
                                                       input_hash=h, attempt=n, error=e))
             print(f"{s['id']}: generated")
-        manifest[s["id"]] = {"file": str(out.relative_to(OUT.parent)), "hash": h, "duration_s": round(duration(out), 3)}
+        secs = round(duration(out), 3)
+        manifest[s["id"]] = {"file": str(out.relative_to(OUT.parent)), "hash": h, "duration_s": secs,
+                             "lufs": loudness(out), "words_per_s": round(len(text.split()) / secs, 2)}
     write_manifest(STAGE, manifest)
     total = sum(m["duration_s"] for m in manifest.values())
     print(f"narration total: {total:.1f}s across {len(manifest)} shots")
+    for sid, m in sorted(manifest.items()):
+        print(f"  {sid}: {m['duration_s']:5.1f}s  {m.get('lufs', 0):6.1f} LUFS  {m.get('words_per_s', 0):.2f} words/s")
 
 
 if __name__ == "__main__":

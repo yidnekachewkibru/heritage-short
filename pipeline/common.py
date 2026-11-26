@@ -138,6 +138,20 @@ def http_post(url, headers, json_body=None, files=None, data=None, timeout=180):
     return r
 
 
+_last_call = {}
+
+
+def pace(provider, default_s):
+    """Keep at least N seconds between calls to one provider (free tiers allow few calls per minute).
+    Override with e.g. TTS_MIN_INTERVAL_S=0 in .env."""
+    gap = float(os.environ.get(f"{provider.upper()}_MIN_INTERVAL_S", default_s))
+    wait = _last_call.get(provider, 0) + gap - time.time()
+    if wait > 0:
+        print(f"  waiting {wait:.0f}s ({provider} free tier: max one call every {gap:.0f}s)")
+        time.sleep(wait)
+    _last_call[provider] = time.time()
+
+
 def need_env(*names):
     missing = [n for n in names if not os.environ.get(n)]
     if missing:

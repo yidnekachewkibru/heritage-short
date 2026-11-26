@@ -1,7 +1,65 @@
 {
   "s01": {
-    "file": "outputs\\narration\\s01_e267346a75fd.wav",
-    "hash": "e267346a75fd",
-    "duration_s": 15.071
+    "file": "outputs\\narration\\s01_4ab130e32b75.wav",
+    "hash": "4ab130e32b75",
+    "duration_s": 7.281,
+    "lufs": -15.42,
+    "words_per_s": 2.47
+  },
+  "s02": {
+    "file": "outputs\\narration\\s02_e2e267fc8afd.wav",
+    "hash": "e2e267fc8afd",
+    "duration_s": 8.701,
+    "lufs": -16.8,
+    "words_per_s": 1.84
+  },
+  "s03": {
+    "file": "outputs\\narration\\s03_1754a96b8814.wav",
+    "hash": "1754a96b8814",
+    "duration_s": 7.181,
+    "lufs": -16.58,
+    "words_per_s": 2.37
+  },
+  "s04": {
+    "file": "outputs\\narration\\s04_681ffe0c7731.wav",
+    "hash": "681ffe0c7731",
+    "duration_s": 7.991,
+    "lufs": -15.19,
+    "words_per_s": 2.25
+  },
+  "s05": {
+    "file": "outputs\\narration\\s05_02c6eb701f2a.wav",
+    "hash": "02c6eb701f2a",
+    "duration_s": 9.401,
+    "lufs": -17.8,
+    "words_per_s": 2.02
+  },
+  "s06": {
+    "file": "outputs\\narration\\s06_7255ec41dd59.wav",
+    "hash": "7255ec41dd59",
+    "duration_s": 8.481,
+    "lufs": -16.47,
+    "words_per_s": 2.12
+  },
+  "s07": {
+    "file": "outputs\\narration\\s07_4c0df72d6e60.wav",
+    "hash": "4c0df72d6e60",
+    "duration_s": 8.171,
+    "lufs": -14.54,
+    "words_per_s": 1.96
+  },
+  "s08": {
+    "file": "outputs\\narration\\s08_74a458720e1c.wav",
+    "hash": "74a458720e1c",
+    "duration_s": 9.901,
+    "lufs": -17.49,
+    "words_per_s": 1.72
+  },
+  "s09": {
+    "file": "outputs\\narration\\s09_451b5f5625fd.wav",
+    "hash": "451b5f5625fd",
+    "duration_s": 9.761,
+    "lufs": -16.72,
+    "words_per_s": 1.95
   }
 }

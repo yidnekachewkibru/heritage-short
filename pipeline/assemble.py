@@ -2,6 +2,7 @@
 
   python pipeline/assemble.py radio   -> outputs/final/radio_cut.mp4
   python pipeline/assemble.py film    -> outputs/final/film_16x9.mp4 and film_9x16.mp4
+  python pipeline/assemble.py radio voice_only | no_duck   -> test variants (see VARIANTS)
 """
 import json
 import sys
@@ -24,7 +25,7 @@ def timeline(sb, narr):
         n = narr[s["id"]]["duration_s"]
         d = round(max(s.get("min_duration_s", 6.0), n + LEAD + pause), 3)
         rows.append({"id": s["id"], "start": round(t, 3), "dur": d, "narr": n, "wav": narr[s["id"]]["file"],
-                     "sub": s["narration"]["subtitle_en"]})
+                     "sub": s["narration"]["subtitle_en"], "lufs": narr[s["id"]].get("lufs")})
         t += d
     return rows, round(t, 3)
 
@@ -63,22 +64,47 @@ Format: Layer, Start, End, Style, Text
     path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-def mix_audio(sb, rows, total, music_file, out):
-    """Voice at its timeline positions, music ducked under it, then two-pass loudness normalisation."""
+MIX_DEFAULTS = {"voice_lufs": -16, "music_lufs": -26, "voice_fade_ms": 30, "duck": True, "duck_threshold": 0.03,
+                "duck_ratio": 3, "duck_attack_ms": 400, "duck_release_ms": 1200, "steady_music_lufs": -30}
+
+# Mix variants, used to find the cause of an audio problem (EXPERIMENTS.md):
+#   normal     music ducked under the voice (or steady if storyboard mix.duck is false)
+#   voice_only no music at all
+#   no_duck    music held at a steady low level, no ducking
+VARIANTS = ("normal", "voice_only", "no_duck")
+
+
+def mix_audio(sb, rows, total, music_file, out, variant="normal"):
+    """Each line levelled to the same loudness with short fades, placed on the timeline; the
+    music sits low and is gently ducked under the voice; then two-pass loudness normalisation."""
+    mx = {**MIX_DEFAULTS, **sb.get("mix", {})}
     end = total + sb["end_card"]["duration_s"]
+    fade = mx["voice_fade_ms"] / 1000
     cmd, parts = ["ffmpeg", "-y"], []
     for i, r in enumerate(rows):
         cmd += ["-i", ROOT / r["wav"]]
-        parts.append(f"[{i}:a]aresample=48000,adelay={int((r['start'] + LEAD) * 1000)}:all=1[v{i}]")
-    cmd += ["-stream_loop", "-1", "-i", ROOT / music_file]
+        gain = max(-20.0, min(20.0, mx["voice_lufs"] - r["lufs"])) if r.get("lufs") is not None else 0.0
+        parts.append(f"[{i}:a]aresample=48000,volume={gain:.2f}dB,afade=t=in:d={fade},"
+                     f"afade=t=out:st={max(r['narr'] - fade, 0):.3f}:d={fade},"
+                     f"adelay={int((r['start'] + LEAD) * 1000)}:all=1[v{i}]")
     m = len(rows)
     voices = "".join(f"[v{i}]" for i in range(m))
-    parts.append(f"{voices}amix=inputs={m}:normalize=0:duration=longest,apad=whole_dur={end},"
-                 f"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,asplit=2[vo][sc]")
-    parts.append(f"[{m}:a]aresample=48000,atrim=0:{end},loudnorm=I=-22:TP=-2:LRA=11,aresample=48000,"
-                 f"afade=t=in:d=1.5,afade=t=out:st={end - 2.5}:d=2.5[mu]")
-    parts.append("[mu][sc]sidechaincompress=threshold=0.02:ratio=6:attack=300:release=1500[duck]")
-    parts.append("[vo][duck]amix=inputs=2:normalize=0:duration=first[mix]")
+    ducking = variant == "normal" and mx["duck"]
+    if variant == "voice_only":
+        parts.append(f"{voices}amix=inputs={m}:normalize=0:duration=longest,apad=whole_dur={end}[mix]")
+    else:
+        cmd += ["-stream_loop", "-1", "-i", ROOT / music_file]
+        level = mx["music_lufs"] if ducking else mx["steady_music_lufs"]
+        parts.append(f"{voices}amix=inputs={m}:normalize=0:duration=longest,apad=whole_dur={end}"
+                     + (",asplit=2[vo][sc]" if ducking else "[vo]"))
+        parts.append(f"[{m}:a]aresample=48000,atrim=0:{end},loudnorm=I={level}:TP=-3:LRA=7,aresample=48000,"
+                     f"afade=t=in:d=1.5,afade=t=out:st={end - 2.5}:d=2.5[mu]")
+        if ducking:
+            parts.append(f"[mu][sc]sidechaincompress=threshold={mx['duck_threshold']}:ratio={mx['duck_ratio']}:"
+                         f"attack={mx['duck_attack_ms']}:release={mx['duck_release_ms']}[bed]")
+        else:
+            parts.append("[mu]anull[bed]")
+        parts.append("[vo][bed]amix=inputs=2:normalize=0:duration=first[mix]")
     pre = BUILD / "mix_pre.wav"
     run(cmd + ["-filter_complex", ";".join(parts), "-map", "[mix]", "-t", end, "-ar", "48000", "-ac", "2", pre])
     target, tp = sb["export"]["loudness_lufs"], sb["export"]["true_peak_db"]
@@ -103,6 +129,10 @@ def export(square, audio, ass_name, w, h, y_shift, out):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "film"
+    variant = sys.argv[2] if len(sys.argv) > 2 else "normal"
+    if variant not in VARIANTS:
+        sys.exit(f"unknown variant {variant}; use one of {VARIANTS}")
+    suffix = "" if variant == "normal" else f"_{variant}"
     sb = load_storyboard()
     narr, music = read_manifest("narration"), read_manifest("music")
     FINAL.mkdir(parents=True, exist_ok=True)
@@ -111,12 +141,12 @@ def main():
     end = round(total + sb["end_card"]["duration_s"], 2)
     t0 = time.time()
     audio = BUILD / "mix.wav"
-    loud = mix_audio(sb, rows, total, music["file"], audio)
+    loud = mix_audio(sb, rows, total, music["file"], audio, variant)
     fps = sb["export"]["fps"]
 
     if mode == "radio":
         write_ass(BUILD / "radio.ass", rows, total, sb, 1280, 720, 40, 60, 42, with_end_card=False)
-        out = FINAL / "radio_cut.mp4"
+        out = FINAL / f"radio_cut{suffix}.mp4"
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=black:s=1280x720:r={fps}:d={end}", "-i", audio,
              "-vf", "ass=radio.ass:fontsdir=../../assets/fonts", "-c:v", "libx264", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac",
              "-b:a", "192k", "-shortest", out], cwd=BUILD)
@@ -136,12 +166,13 @@ def main():
              "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", fps, square])
         write_ass(BUILD / "h.ass", rows, total, sb, 1920, 1080, 50, 60, 42)
         write_ass(BUILD / "v.ass", rows, total, sb, 1080, 1920, 44, 390, 40)
-        outs = [FINAL / "film_16x9.mp4", FINAL / "film_9x16.mp4"]
+        outs = [FINAL / f"film_16x9{suffix}.mp4", FINAL / f"film_9x16{suffix}.mp4"]
         export(square, audio, "h.ass", 1920, 1080, "", outs[0])
         export(square, audio, "v.ass", 1080, 1920, "-140", outs[1])
 
     lengths = {o.name: round(duration(o), 2) for o in outs}
-    log_call(STAGE, mode, "ffmpeg", "ffmpeg", {"mode": mode, "shots": len(rows), "music": music["source"]}, "ok",
+    log_call(STAGE, mode, "ffmpeg", "ffmpeg", {"mode": mode, "variant": variant, "shots": len(rows), "music": music["source"],
+                                               "mix": {**MIX_DEFAULTS, **sb.get("mix", {})}}, "ok",
              latency_s=time.time() - t0, output=outs[0], extra={"durations_s": lengths, "loudness": loud})
     for name, secs in lengths.items():
         print(f"{name}: {secs}s")

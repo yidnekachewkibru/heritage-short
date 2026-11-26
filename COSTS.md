@@ -1,25 +1,39 @@
 # Costs and measurements
 
-**TODO after the real run:** paste the output of `make costs` below and fill in the free-tier
-limits you actually met.
-
-## Per stage (from runs.jsonl)
-
-(paste `make costs` here)
+All work ran on free tiers; the money cost was zero. The list-price column in `make costs`
+(`python pipeline/costs.py`) uses the unit prices in `pipeline/common.py` (`PRICES`), which are
+estimates to check against each provider's pricing page.
 
 ## Free-tier limits observed
 
-| Provider | Limit I found | Date checked |
-|---|---|---|
-| Gemini API (TTS) | TODO | |
-| Cloudflare Workers AI | TODO | |
-| Kaggle GPU | TODO | |
+| Provider / model | Limit I found | Used today | Date checked |
+|---|---|---|---|
+| Gemini 3.8 Flash TTS (narration) | **3 requests/min, 10K tokens/min, 10 requests/day** | 13/10 per day (exceeded), 8/3 per minute peak | 26 Nov 2026, ai.dev/rate-limit |
+| Gemini 4 Hydrogen | 5 requests/min, 250K tokens/min, 20 requests/day | 2 | 26 Nov 2026 |
+| Gemini 3.8 Flash (smoke test) | 5 requests/min, 250K tokens/min, 20 requests/day | 1 | 26 Nov 2026 |
+| Cloudflare Workers AI (FLUX.1 schnell) | **TODO** (daily neuron allowance from the dashboard) | **TODO** images | |
+| Kaggle GPU | **TODO** (hours/week shown on Kaggle) | **TODO** | |
 
-## List-price assumptions
+What the limits meant in practice: one full narration pass is 9 TTS calls, so the free tier allows
+**one** full pass a day plus one retake. Pacing of 21 s between calls keeps a pass under 3 calls a
+minute (about 3 minutes for 9 lines).
 
-The unit prices used for the "list-price cost" column are in `pipeline/common.py` (`PRICES`).
-They are estimates; check each provider's pricing page and correct them.
+## Per stage (from runs.jsonl)
+
+Paste the output of `python pipeline/costs.py` here after the final run:
+
+```
+TODO
+```
+
+## Measured so far
+
+| Stage | Measurement |
+|---|---|
+| Narration (Gemini TTS) | s01: 7 s of audio per call; 9 lines ≈ **TODO** s total |
+| Voice test | Algieba 8.3 s, Charon 9.2 s for the same 18-word line |
+| Assembly (FFmpeg, local) | about 1–2 minutes for both aspect ratios |
 
 ## Frontier comparison
 
-TODO, or "no frontier access in this cohort".
+No frontier lane (Omni Flash, Nano Banana, Lyria) was opened for this cohort, so no comparison.
