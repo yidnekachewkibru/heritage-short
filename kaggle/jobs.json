@@ -11,9 +11,9 @@
   },
   {
     "shot_id": "s03",
-    "keyframe": "outputs\\keyframes\\s03_3b269a179307.jpg",
+    "keyframe": "outputs\\keyframes\\s03_6205da45873c.jpg",
     "prompt": "she lowers the pestle gently, the child looks up at her, camera pushes in slowly",
-    "output": "s03_b49fb09a6646.mp4",
+    "output": "s03_0e17e0640c73.mp4",
     "model": "Wan2.2-TI2V-5B",
     "resolution": "480p",
     "seconds": 5,

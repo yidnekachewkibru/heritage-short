@@ -7,7 +7,7 @@
   "intent": "He should feel missed, not blamed; see that my mother's daily work held the family together; and feel thanked.",
   "style_block": "Warm hand-painted gouache illustration, soft visible brushstrokes, muted earth palette of ochre, terracotta, olive green and cream, gentle golden light, rural Ethiopian highland village, subject centred in frame, no text, no letters, no watermark",
   "characters": {
-    "mother": "an Ethiopian woman in her early thirties, slender, calm face, hair in fine braids tied back, wearing a long cream cotton dress and a white netela shawl with a thin green woven border",
+    "mother": "an Ethiopian woman in her early thirties, slender, calm, wearing a long cream cotton dress and a white netela shawl with a thin green woven border draped over her head and shoulders",
     "child": "an Ethiopian child about seven years old, short hair, wearing a simple faded blue shirt and shorts, barefoot",
     "father": "an Ethiopian man in his late thirties, short hair, neat moustache, wearing a grey jacket over a white shirt and dark trousers"
   },
@@ -62,7 +62,7 @@
       ],
       "min_duration_s": 6.0,
       "keyframe": {
-        "prompt": "Inside a dim village kitchen before sunrise, lit by firelight, {mother} lifts a round injera from a clay mitad griddle with a woven straw mat",
+        "prompt": "Inside a dim village kitchen before sunrise, lit by warm hearth firelight, seen in profile, {mother} kneels beside a clay mitad griddle, carefully peeling a fresh, spongy round injera off the hot surface with both hands, her face turned down toward the glowing hearth and partly in shadow",
         "seed": 1001
       },
       "motion": {
@@ -178,7 +178,7 @@
       ],
       "min_duration_s": 6.0,
       "keyframe": {
-        "prompt": "In the sunlit doorway of the thatched house, {mother} sweeps the threshold with a short grass broom, calm and focused, warm light on her face",
+        "prompt": "In the sunlit doorway of the thatched house, seen from behind and slightly to the side, {mother} sweeps the threshold with a short grass broom, warm light around her",
         "seed": 1006
       },
       "motion": {
