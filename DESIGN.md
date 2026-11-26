@@ -46,19 +46,32 @@ needed a second, more careful test because my first explanation (clicks at the e
 
 ## User test 2: near-final cut
 
-**TODO: fill in with real responses.**
+- **Date and how it was shared:** 26 Nov 2026, `outputs/final/film_9x16.mp4` (all nine shots as
+  keyframes with slow camera moves, levelled narration, room tone, placeholder music, subtitles,
+  end card) sent on WhatsApp.
+- **Who:** my father (the audience the film is made for), Endeshaw (colleague), Tsion (my wife),
+  Tagele (friend).
 
-- Date and how it was shared:
-- Who (3+ people):
-
-| Question | Person 1 | Person 2 | Person 3 |
-|---|---|---|---|
-| Did the mother look like the same person throughout? | | | |
-| Could you read the subtitles on your phone? | | | |
-| Was the music too loud under the voice? | | | |
-| What did you feel at the end? | | | |
-| One thing to change? | | | |
+| Question | My father | Endeshaw | Tsion | Tagele |
+|---|---|---|---|---|
+| Did the mother look like the same person throughout? | "Not even close" | "Not much" | "Not even close" | "Not sure" |
+| Could you read the subtitles on your phone? | Yes | Yes | Yes | Yes |
+| Was the music too loud under the voice? | Normal | No | A little bit | No |
+| What did you feel at the end? | Happy and excited | "The magic of technology" | "Nice work" | "You are doing good" |
+| One thing to change? | "In the future, maybe when I get time, I will properly narrate the story" | The pictures | The narration | Nothing |
 
 **What I learned:**
+- The film reached its intended feeling for its one real audience member: he was happy and excited,
+  not hurt. The "missed, not blamed" intent held.
+- Subtitles and the music level work: 4 of 4 could read the subtitles, 3 of 4 found the music fine.
+- Character consistency failed badly: 3 of 4 said the mother did not look like the same person
+  ("not even close" twice), and the fourth was not sure. FLUX.1 schnell on Workers AI takes no reference image and no
+  seed, so every shot draws a new face from text alone.
+- He wants to tell the story in his own voice. A real family voice matters more to him than any
+  generated picture; that is the clearest direction for the next version (and needs his recorded
+  consent, see ETHICS.md).
 
-**What I changed** (commit hash):
+**What I changed because of it:** the mother is now drawn from the side or from behind with the white
+netela over her hair in every shot, so the netela, not her face, identifies her (EXPERIMENTS 11).
+Changed `characters.mother`, `shots.s02.keyframe.prompt` and `shots.s07.keyframe.prompt`.
+Commit: **TODO** (hash).
