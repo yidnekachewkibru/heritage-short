@@ -7,7 +7,7 @@ import base64
 import os
 import time
 
-from common import (MOCK, OUT, PRICES, RetryableError, http_post, load_storyboard, log_call, need_env,
+from common import (MOCK, OUT, PRICES, ROOT, RetryableError, http_post, load_storyboard, log_call, need_env,
                     only_shots, run, sha, with_retry, write_manifest, read_manifest)
 
 STAGE = "keyframes"
@@ -44,8 +44,9 @@ def make(kind, name, prompt, seed, cfg, model, creds, out_dir, ref=None):
     elif MOCK:
         colour = "0x" + sha(name)[:6]
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c={colour}:s=1024x1024:d=1",
-             "-vf", f"drawtext=text='{name}':fontsize=160:fontcolor=white:x=(w-tw)/2:y=(h-th)/2",
-             "-frames:v", "1", out])
+             "-vf", f"drawtext=fontfile=assets/fonts/DejaVuSans.ttf:text='{name}':fontsize=160:"
+                    f"fontcolor=white:x=(w-tw)/2:y=(h-th)/2",
+             "-frames:v", "1", out], cwd=ROOT)
         log_call(STAGE, name, "mock", "mock", params, "ok", output=out, input_hash=h, seed=seed)
         print(f"{name}: mock image")
     else:

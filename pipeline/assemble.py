@@ -95,7 +95,7 @@ def export(square, audio, ass_name, w, h, y_shift, out):
     """Square master over a blurred fill of itself, with burned-in subtitles and end card."""
     fc = (f"[0:v]split=2[a][b];[a]scale={w // 4}:{h // 4}:force_original_aspect_ratio=increase,crop={w // 4}:{h // 4},"
           f"boxblur=10:3,scale={w}:{h},eq=brightness=-0.12[bg];[b]scale=1080:1080[fg];"
-          f"[bg][fg]overlay=(W-w)/2:(H-h)/2{y_shift},ass={ass_name}[v]")
+          f"[bg][fg]overlay=(W-w)/2:(H-h)/2{y_shift},ass={ass_name}:fontsdir=../../assets/fonts[v]")
     run(["ffmpeg", "-y", "-i", square, "-i", audio, "-filter_complex", fc, "-map", "[v]", "-map", "1:a",
          "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "24",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], cwd=BUILD)
@@ -118,7 +118,7 @@ def main():
         write_ass(BUILD / "radio.ass", rows, total, sb, 1280, 720, 40, 60, 42, with_end_card=False)
         out = FINAL / "radio_cut.mp4"
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=black:s=1280x720:r={fps}:d={end}", "-i", audio,
-             "-vf", "ass=radio.ass", "-c:v", "libx264", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac",
+             "-vf", "ass=radio.ass:fontsdir=../../assets/fonts", "-c:v", "libx264", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac",
              "-b:a", "192k", "-shortest", out], cwd=BUILD)
         outs = [out]
     else:
