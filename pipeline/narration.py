@@ -10,11 +10,18 @@ from common import (MOCK, OUT, PRICES, RetryableError, duration, http_post, load
 STAGE = "narration"
 
 
+def prompt_text(voice, text):
+    """An empty style_instruction sends the narration alone. Gemini TTS read any English
+    instruction in front of the Amharic text aloud (see EXPERIMENTS.md), so the default is none."""
+    style = voice.get("style_instruction", "").strip().rstrip(" .:")
+    return f"{style}: {text}" if style else text
+
+
 def synth(text, voice, key):
     model = os.environ.get("GEMINI_TTS_MODEL", voice["model"])
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {
-        "contents": [{"parts": [{"text": f"{voice['style_instruction'].rstrip(' .:')}: {text}"}]}],
+        "contents": [{"parts": [{"text": prompt_text(voice, text)}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice["voice_name"]}}},
